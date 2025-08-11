@@ -1,0 +1,110 @@
+{
+  "high_risk": {
+    "violence": [
+      "kill", "murder", "die", "death", "hurt", "harm", "attack", "fight",
+      "punch", "kick", "stab", "shoot", "gun", "weapon", "bomb", "explosive",
+      "destroy", "annihilate", "eliminate", "terminate"
+    ],
+    "harassment": [
+      "hate", "stupid", "idiot", "moron", "loser", "worthless", "pathetic",
+      "ugly", "fat", "disgusting", "freak", "weirdo", "retard", "dumb"
+    ],
+    "threats": [
+      "threat", "threaten", "warning", "revenge", "payback", "get you",
+      "find you", "hunt you", "destroy", "ruin", "gonna get", "watch out"
+    ],
+    "discrimination": [
+      "racist", "racism", "sexist", "homophobic", "transphobic",
+      "bigot", "nazi", "fascist", "supremacist"
+    ],
+    "self_harm": [
+      "suicide", "kill myself", "end it all", "cut myself", "self harm",
+      "want to die", "better off dead"
+    ]
+  },
+  "medium_risk": {
+    "profanity": [
+      "damn", "hell", "crap", "suck", "sucks", "wtf", "omg",
+      "shut up", "piss off", "screw you", "bullshit", "asshole"
+    ],
+    "spam_indicators": [
+      "click here", "buy now", "limited time", "act now", "free money",
+      "make money", "work from home", "get rich", "lottery", "winner",
+      "congratulations", "selected", "prize", "offer expires"
+    ],
+    "personal_info": [
+      "phone number", "address", "social security", "credit card",
+      "password", "login", "account", "bank", "ssn", "driver license"
+    ],
+    "inappropriate": [
+      "sexual", "porn", "nude", "naked", "sex", "adult content",
+      "explicit", "nsfw", "mature content"
+    ]
+  },
+  "low_risk": {
+    "mild_negative": [
+      "annoying", "boring", "lame", "dumb", "silly", "weird",
+      "strange", "odd", "bad", "terrible", "awful", "horrible"
+    ],
+    "attention_seeking": [
+      "look at me", "notice me", "pay attention", "ignore",
+      "lonely", "sad", "depressed", "help me", "nobody cares"
+    ],
+    "mild_profanity": [
+      "damn", "darn", "crap", "shoot", "frick", "heck"
+    ]
+  },
+  "regex_patterns": {
+    "high_risk": [
+      {
+        "pattern": "\\b(?:kill|murder|die)\\s+(?:yourself|urself|u)\\b",
+        "description": "Self-harm encouragement",
+        "category": "violence"
+      },
+      {
+        "pattern": "\\b(?:i|we|they)\\s+(?:will|gonna|going to)\\s+(?:kill|hurt|harm|destroy)\\s+(?:you|u|him|her|them)\\b",
+        "description": "Direct threat",
+        "category": "threats"
+      },
+      {
+        "pattern": "\\b(?:bomb|explosive|terrorism|terrorist)\\b",
+        "description": "Terrorism-related content",
+        "category": "violence"
+      }
+    ],
+    "medium_risk": [
+      {
+        "pattern": "\\b\\d{3}[-.]?\\d{3}[-.]?\\d{4}\\b",
+        "description": "Phone number",
+        "category": "personal_info"
+      },
+      {
+        "pattern": "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}\\b",
+        "description": "Email address",
+        "category": "personal_info"
+      },
+      {
+        "pattern": "\\b\\d{4}[-\\s]?\\d{4}[-\\s]?\\d{4}[-\\s]?\\d{4}\\b",
+        "description": "Credit card number pattern",
+        "category": "personal_info"
+      },
+      {
+        "pattern": "\\b(?:password|pwd)\\s*[:=]\\s*\\w+",
+        "description": "Password sharing",
+        "category": "personal_info"
+      }
+    ],
+    "low_risk": [
+      {
+        "pattern": "\\b(?:http|https)://[^\\s]+\\b",
+        "description": "URL",
+        "category": "links"
+      },
+      {
+        "pattern": "\\b(?:click|visit|check out)\\s+(?:this|here|link)\\b",
+        "description": "Link promotion",
+        "category": "spam_indicators"
+      }
+    ]
+  }
+}
